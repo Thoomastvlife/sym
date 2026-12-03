@@ -32,18 +32,24 @@ h2{font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:900;line-height:1.3}
 .svc p{color:#4a5675;max-width:34em}
 
 /* 救援視差帶（3D 立體透視雷達地圖） */
-.band{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff;perspective:950px;transform-style:preserve-3d;background:radial-gradient(circle at 50% 58%,#2b3e66 0%,#162342 48%,var(--night) 82%)}
-.band::before{content:"";position:absolute;left:50%;top:58%;width:min(82vw,760px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,204,0,.28) 0deg,rgba(255,204,0,.04) 55deg,transparent 95deg,transparent 360deg);transform:rotateX(60deg) scale(calc(1 + var(--p,0)*.12));animation:radar-spin 7s linear infinite;pointer-events:none}
-.band::after{content:"";position:absolute;left:50%;top:58%;width:4px;height:185px;translate:-50% -100%;border-radius:99px;background:linear-gradient(to top,var(--red) 0%,rgba(255,204,0,.85) 45%,transparent 100%);box-shadow:0 0 18px var(--sun),0 0 32px var(--red);pointer-events:none}
-@keyframes radar-spin{to{transform:rotateX(60deg) rotateZ(360deg)}}
-.band svg{position:absolute;left:50%;top:58%;width:max(120vw,1100px);height:auto;translate:-50% -50%;transform-style:preserve-3d}
-.grid-map{stroke:#466099;fill:none;stroke-width:2;opacity:.72;transform:rotateX(60deg) rotateZ(calc(var(--p,0)*14deg)) translateY(calc(var(--p,0)*-60px)) scale(1.45)}
-.rings{fill:none;stroke:var(--sun);stroke-width:2.5;filter:drop-shadow(0 6px 14px rgba(255,204,0,.35));transform:rotateX(60deg) rotateZ(calc(var(--p,0)*-18deg)) scale(calc(1.12 + var(--p,0)*.16));opacity:.9}
-.rings text{fill:var(--sun);stroke:none;font-size:22px;font-weight:900;letter-spacing:1px}
-.band-copy{position:relative;z-index:2;padding:0 24px;transform:translate3d(0,calc(-64px + var(--p,0)*-45px),70px) rotateX(calc(var(--p,0)*-8deg))}
-.band-copy h2{text-shadow:0 10px 28px rgba(7,12,26,.95),0 2px 6px rgba(0,0,0,.8);max-width:14em;margin:0 auto 14px}
-.band-copy p{color:#dfe6f5;text-shadow:0 2px 12px rgba(7,12,26,.9)}
+.band{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 64%,#2b3e66 0%,#14203d 52%,var(--night) 85%)}
+/* 3D 雷達掃描扇形光束 */
+.band::before{content:"";position:absolute;left:50%;top:62%;width:min(86vw,780px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,204,0,.35) 0deg,rgba(255,204,0,.06) 55deg,transparent 95deg,transparent 360deg);transform:translate(-50%,-50%) perspective(600px) rotateX(64deg) rotateZ(0deg);animation:radar-spin 6s linear infinite;pointer-events:none}
+/* 中心 3D 垂直定位光柱 */
+.band::after{content:"";position:absolute;left:50%;top:62%;width:4px;height:190px;transform:translate(-50%,-100%);border-radius:99px;background:linear-gradient(to top,var(--red) 0%,rgba(255,204,0,.9) 45%,transparent 100%);box-shadow:0 0 18px var(--sun),0 0 32px var(--red);pointer-events:none}
+@keyframes radar-spin{to{transform:translate(-50%,-50%) perspective(600px) rotateX(64deg) rotateZ(360deg)}}
 
+.band svg{position:absolute;left:50%;top:62%;width:max(125vw,1150px);height:auto;pointer-events:none}
+/* 3D 傾斜街道網格 */
+.grid-map{stroke:#4e6ba8;fill:none;stroke-width:2;opacity:.75;transform:translate(-50%,-50%) perspective(600px) rotateX(64deg) rotateZ(calc(var(--p,0)*16deg)) translateY(calc(var(--p,0)*-70px)) scale(1.5)}
+/* 3D 傾斜距離同心圓 (1km / 3km / 5km) */
+.rings{fill:none;stroke:var(--sun);stroke-width:2.8;filter:drop-shadow(0 8px 16px rgba(255,204,0,.4));transform:translate(-50%,-50%) perspective(600px) rotateX(64deg) rotateZ(calc(var(--p,0)*-20deg)) scale(calc(1.18 + var(--p,0)*.18));opacity:.92}
+.rings text{fill:var(--sun);stroke:none;font-size:24px;font-weight:900;letter-spacing:1px}
+
+/* 浮在 3D 雷達上方的立體標題 */
+.band-copy{position:relative;z-index:2;padding:0 24px;transform:translateY(calc(-95px + var(--p,0)*-45px))}
+.band-copy h2{text-shadow:0 8px 26px rgba(7,12,26,.95),0 2px 6px rgba(0,0,0,.85);max-width:14em;margin:0 auto 14px}
+.band-copy p{color:#dfe6f5;text-shadow:0 2px 12px rgba(7,12,26,.9)}
 /* 優勢 */
 .why{background:#fff;padding:120px 0 140px}
 .why h2{margin-bottom:56px;border-left:6px solid var(--red);padding-left:16px}
