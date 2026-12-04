@@ -49,7 +49,10 @@
   }
   set(false);
   btn.addEventListener('click', function () { set(!header.classList.contains('nav-open')); });
-  list.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  list.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (a && a !== ddLink) set(false);
+  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   window.addEventListener('resize', function () { if (window.innerWidth > 820) { set(false); } });
 })();
