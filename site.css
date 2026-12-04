@@ -26,6 +26,7 @@ nav li>a:hover,nav li.active>a{color:var(--sun)}
 .dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{display:block}
 
 /* ---------- 漢堡按鈕（桌機隱藏） ---------- */
+.dropdown-menu .nav-overview{display:none}
 .nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;background:transparent;border:0;border-radius:6px;cursor:pointer}
 .nav-toggle span{display:block;height:3px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
 header.nav-open .nav-toggle span:nth-child(1){transform:translateY(8px) rotate(45deg)}
@@ -152,7 +153,10 @@ footer{background:var(--night);color:#aab4cf;text-align:center;padding:26px 0;fo
   nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 14px 14px;background:rgba(14,23,48,.97);max-height:calc(100vh - 120px);overflow-y:auto;box-shadow:0 14px 24px rgba(0,0,0,.35)}
   header.nav-open nav ul{display:flex}
   nav li>a{padding:12px 10px;font-size:1rem;border-bottom:1px solid rgba(255,255,255,.08)}
-  .dropdown-menu{display:block;position:static;min-width:0;background:transparent;box-shadow:none;border-radius:0;padding:0 0 0 14px}
+  .dropdown-menu,.dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{display:none;position:static;min-width:0;background:transparent;box-shadow:none;border-radius:0;padding:0 0 0 14px}
+  .dropdown.open .dropdown-menu{display:block}
+  .dropdown>a[aria-expanded]::after{content:""}
+  .dropdown-menu .nav-overview{display:list-item}
   .dropdown-menu a{color:#cfd8ee;padding:11px 10px;font-size:.95rem;border-bottom:1px solid rgba(255,255,255,.08)}
   .dropdown-menu a:hover,.dropdown-menu li.active a{background:transparent;color:var(--sun)}
   .table-scroll .maintenance-table{min-width:460px}
