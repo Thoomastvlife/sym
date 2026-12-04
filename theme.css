@@ -135,3 +135,8 @@ footer{border-top:4px solid var(--sun)}
   *{box-shadow:none!important}
   .page{background:#fff;background-image:none}
 }
+
+/* ---------- 標題層級修正（service.html）：卡片標題 h3→h2、小標 h4→h3，外觀維持原樣 ---------- */
+.page .feature-item h2{border:0;padding:0;margin:0 0 8px;color:var(--navy);font-size:1.08rem;font-weight:700;line-height:1.45}
+.page .promo-banner h2,.page .rescue-card h2{border:0;padding:0;margin:0 0 6px;color:#a31d1d;font-size:1.1rem;font-weight:900;line-height:1.45}
+.page .detail-card h3,.page .faq-item h3{color:var(--navy);font-size:1.08rem;font-weight:700;margin-bottom:8px;line-height:1.45}
