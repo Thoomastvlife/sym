@@ -106,7 +106,7 @@
   function step(dir) {
     var now = Date.now();
     if (now < busyUntil) return;          // 避免連續快速切換時動畫打架
-    busyUntil = now + 350;
+    busyUntil = now + 700;
     go(cur + dir, dir);
   }
   function start() {
