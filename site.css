@@ -25,6 +25,14 @@ nav li>a:hover,nav li.active>a{color:var(--sun)}
 .dropdown-menu a:hover,.dropdown-menu li.active a{background:var(--mist);color:var(--red)}
 .dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{display:block}
 
+/* ---------- 漢堡按鈕（桌機隱藏） ---------- */
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;background:transparent;border:0;border-radius:6px;cursor:pointer}
+.nav-toggle span{display:block;height:3px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
+header.nav-open .nav-toggle span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+header.nav-open .nav-toggle span:nth-child(2){opacity:0}
+header.nav-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
 /* ---------- 按鈕 ---------- */
 .btn{display:inline-block;background:var(--red);color:#fff;font:inherit;font-weight:700;text-decoration:none;text-align:center;padding:14px 34px;border:0;border-radius:4px;cursor:pointer;transition:background .2s,transform .2s}
 .btn:hover{background:#b71c1c;transform:translateY(-2px)}
@@ -138,10 +146,17 @@ footer{background:var(--night);color:#aab4cf;text-align:center;padding:26px 0;fo
 /* ---------- 手機版 ---------- */
 @media (max-width:820px){
   .features-grid.cols-2{grid-template-columns:1fr}
-  nav{flex-direction:column;gap:2px;padding:8px 10px}
-  nav li>a{padding:6px 10px;font-size:.88rem}
-  .dropdown-menu{right:auto;left:50%;translate:-50% 0}
-  .page-hero{padding:calc(128px + var(--bar-h,0px)) 20px 56px}
+  nav{position:relative;padding:8px 14px}
+  .nav-toggle{display:flex}
+  header.nav-open{background:rgba(14,23,48,.97);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 14px 14px;background:rgba(14,23,48,.97);max-height:calc(100vh - 120px);overflow-y:auto;box-shadow:0 14px 24px rgba(0,0,0,.35)}
+  header.nav-open nav ul{display:flex}
+  nav li>a{padding:12px 10px;font-size:1rem;border-bottom:1px solid rgba(255,255,255,.08)}
+  .dropdown-menu{display:block;position:static;min-width:0;background:transparent;box-shadow:none;border-radius:0;padding:0 0 0 14px}
+  .dropdown-menu a{color:#cfd8ee;padding:11px 10px;font-size:.95rem;border-bottom:1px solid rgba(255,255,255,.08)}
+  .dropdown-menu a:hover,.dropdown-menu li.active a{background:transparent;color:var(--sun)}
+  .table-scroll .maintenance-table{min-width:460px}
+  .page-hero{padding:calc(100px + var(--bar-h,0px)) 20px 56px}
   .page-hero h1::before{height:22px;margin-bottom:14px}
   .page{padding:44px 0 64px}
   .page .wrap{padding:0 18px}
